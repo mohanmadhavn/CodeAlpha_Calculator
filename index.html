@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AG-80 Retro-Modern Calculator</title>
+  <!-- Google Fonts for Retro LCD Screen and Modern controls -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+  <div class="app-container">
+    <!-- Calculator Body Wrapper -->
+    <div class="calculator-shell">
+      <!-- Top Metal Plate / Logo Area -->
+      <div class="shell-header">
+        <div class="brand">
+          <span class="brand-name">CALCULATOR</span>
+          <span class="brand-model">AG-80</span>
+        </div>
+        
+        <!-- Controls Panel -->
+        <div class="controls-panel">
+          <!-- Audio Click Toggle -->
+          <button id="sound-toggle" class="control-btn" title="Toggle Click Sound" aria-label="Toggle Click Sound">
+            <span class="icon">🔊</span>
+            <span class="btn-text">SOUND</span>
+          </button>
+
+          <!-- Scientific Mode Toggle -->
+          <button id="mode-toggle" class="control-btn" title="Toggle Scientific Mode" aria-label="Toggle Scientific Mode">
+            <span class="icon">🔬</span>
+            <span class="btn-text">SCI</span>
+          </button>
+
+          <!-- Theme Slider / Switch -->
+          <div class="theme-switch-container" title="Toggle Light/Dark CRT">
+            <span class="switch-label">Dark</span>
+            <label class="switch">
+              <input type="checkbox" id="theme-checkbox" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Solar Cell Detail (Retro Classic vibe) -->
+      <div class="solar-panel-row">
+        <div class="solar-panel">
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+          <div class="solar-cell"></div>
+        </div>
+        <div class="power-indicator-container">
+          <div class="power-led"></div>
+          <span class="power-label">POWER</span>
+        </div>
+      </div>
+
+      <!-- CRT Display Screen -->
+      <div class="screen-outer">
+        <div class="crt-overlay"></div>
+        <div class="crt-flicker"></div>
+        <div class="screen-inner">
+          <div class="screen-status">
+            <span id="indicator-mem" class="status-indicator">M</span>
+            <span id="indicator-sci" class="status-indicator">RAD</span>
+            <span id="indicator-sound" class="status-indicator active">⚡ AUDIO</span>
+          </div>
+          <!-- Secondary scrollable expression line -->
+          <div id="screen-expression" class="expression-display"></div>
+          <!-- Primary display for current value/results -->
+          <div id="screen-input" class="input-display">0</div>
+          <!-- Realtime preview helper -->
+          <div id="screen-preview" class="preview-display"></div>
+        </div>
+      </div>
+
+      <!-- Keypad Section -->
+      <div class="keypad-container">
+        <!-- Scientific Panel (Toggled via JS) -->
+        <div id="scientific-keys" class="keys-grid scientific-grid hidden">
+          <button class="btn btn-sci" data-op="sin">sin</button>
+          <button class="btn btn-sci" data-op="cos">cos</button>
+          <button class="btn btn-sci" data-op="tan">tan</button>
+          <button class="btn btn-sci" data-op="deg-rad" id="deg-rad-btn">RAD</button>
+          
+          <button class="btn btn-sci" data-op="asin">sin⁻¹</button>
+          <button class="btn btn-sci" data-op="acos">cos⁻¹</button>
+          <button class="btn btn-sci" data-op="atan">tan⁻¹</button>
+          <button class="btn btn-sci" data-val="PI">π</button>
+
+          <button class="btn btn-sci" data-op="ln">ln</button>
+          <button class="btn btn-sci" data-op="log">log</button>
+          <button class="btn btn-sci" data-op="pow">xʸ</button>
+          <button class="btn btn-val" data-val="E">e</button>
+
+          <button class="btn btn-sci" data-op="sqrt">√</button>
+          <button class="btn btn-sci" data-op="square">x²</button>
+          <button class="btn btn-sci" data-op="fact">x!</button>
+          <button class="btn btn-sci" data-op="exp">Exp</button>
+
+          <button class="btn btn-sci" data-val="(">(</button>
+          <button class="btn btn-sci" data-val=")">)</button>
+          <button class="btn btn-sci" data-op="abs">|x|</button>
+          <button class="btn btn-sci" data-op="mod">mod</button>
+        </div>
+
+        <!-- Standard Calculator Grid -->
+        <div class="keys-grid standard-grid">
+          <!-- Memory Row -->
+          <button class="btn btn-mem" data-mem="mc">MC</button>
+          <button class="btn btn-mem" data-mem="mr">MR</button>
+          <button class="btn btn-mem" data-mem="mplus">M+</button>
+          <button class="btn btn-mem" data-mem="mminus">M-</button>
+
+          <!-- Top Row Options -->
+          <button class="btn btn-danger" data-action="all-clear">AC</button>
+          <button class="btn btn-warning" data-action="clear-entry">C</button>
+          <button class="btn btn-action" data-action="backspace" aria-label="Backspace">⌫</button>
+          <button class="btn btn-operator" data-val="/">÷</button>
+
+          <!-- Grid numbers & operators -->
+          <button class="btn btn-num" data-val="7">7</button>
+          <button class="btn btn-num" data-val="8">8</button>
+          <button class="btn btn-num" data-val="9">9</button>
+          <button class="btn btn-operator" data-val="*">×</button>
+
+          <button class="btn btn-num" data-val="4">4</button>
+          <button class="btn btn-num" data-val="5">5</button>
+          <button class="btn btn-num" data-val="6">6</button>
+          <button class="btn btn-operator" data-val="-">-</button>
+
+          <button class="btn btn-num" data-val="1">1</button>
+          <button class="btn btn-num" data-val="2">2</button>
+          <button class="btn btn-num" data-val="3">3</button>
+          <button class="btn btn-operator" data-val="+">+</button>
+
+          <button class="btn btn-action" data-action="negate">±</button>
+          <button class="btn btn-num" data-val="0">0</button>
+          <button class="btn btn-num" data-val=".">.</button>
+          <button class="btn btn-equal" data-action="calculate">=</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- History Panel Sidecar -->
+    <div class="history-panel">
+      <div class="history-header">
+        <h2>HISTORY LOG</h2>
+        <button id="clear-history-btn" class="text-btn" title="Clear History">CLEAR</button>
+      </div>
+      <div id="history-list" class="history-list">
+        <!-- History items dynamically inserted here -->
+        <div class="no-history">NO RECORDS</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
